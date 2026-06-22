@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match View — Norway-Consulting</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --ink:#16202e;
+  --ink-soft:#566175;
+  --ink-faint:#8a93a3;
+  --paper:#f6f4ef;
+  --card:#ffffff;
+  --line:#e6e2d8;
+  --navy:#1f3a5f;
+  --confident:#2f7a55;
+  --confident-bg:#e5f0e9;
+  --orange:#c97a1b;
+  --orange-bg:#fbeedb;
+  --orange-line:#e9b772;
+  --gap:#b0473e;
+  --gap-bg:#f6e2df;
+  --grey-bg:#eeebe3;
+  --shadow:0 1px 0 rgba(22,32,46,.04), 0 8px 30px -18px rgba(22,32,46,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Hanken Grotesk',system-ui,sans-serif;
+  background:
+     radial-gradient(120% 80% at 100% 0%, #efeadf 0%, transparent 55%),
+     var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  padding:32px 20px 64px;
+  min-height:100vh;
+}
+.mono{font-family:'Spline Sans Mono',monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:840px;margin:0 auto}
+
+/* ---------- top brief ---------- */
+.brief{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:18px;flex-wrap:wrap}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin-bottom:7px}
+.role{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.client{color:var(--ink-soft);font-size:14px;margin-top:5px;font-weight:500}
+.cand{text-align:right}
+.cand .name{font-size:18px;font-weight:700}
+.cand .tag{font-size:12px;color:var(--ink-faint);font-weight:600;margin-top:2px}
+
+/* ---------- hero card ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.hero{padding:24px 26px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.score-block{flex:0 0 auto}
+.score-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin-bottom:4px}
+.score-range{font-size:46px;font-weight:600;letter-spacing:-.03em;line-height:1;display:flex;align-items:baseline;gap:2px}
+.score-range .pct{font-size:22px;color:var(--ink-faint);font-weight:500;margin-left:2px}
+.est{font-size:12.5px;color:var(--ink-soft);margin-top:9px;font-weight:500}
+.est b{color:var(--ink);font-weight:700}
+
+.gauge-block{flex:1 1 320px;min-width:280px}
+.gauge{height:16px;border-radius:9px;background:var(--grey-bg);position:relative;overflow:hidden;border:1px solid var(--line)}
+.gauge .floor{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#2f7a55,#3c8d64);border-radius:9px 0 0 9px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.gauge .band{position:absolute;top:0;bottom:0;background:
+   repeating-linear-gradient(45deg,var(--orange-bg),var(--orange-bg) 6px,#f7e3c3 6px,#f7e3c3 12px);
+   border-right:2px solid var(--orange-line);transition:all .5s cubic-bezier(.2,.7,.2,1)}
+.gauge-scale{display:flex;justify-content:space-between;margin-top:7px;font-size:11px;color:var(--ink-faint);font-weight:600}
+.gauge-legend{display:flex;gap:18px;margin-top:13px;font-size:12px;color:var(--ink-soft);font-weight:500;flex-wrap:wrap}
+.gauge-legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+.dot.c{background:#3c8d64}
+.dot.o{background:repeating-linear-gradient(45deg,#f7e3c3,#f7e3c3 3px,var(--orange-bg) 3px,var(--orange-bg) 6px);border:1px solid var(--orange-line)}
+
+/* uncertainty banner */
+.uncert{margin:0 26px 22px;background:var(--orange-bg);border:1px solid var(--orange-line);border-radius:11px;padding:12px 15px;display:flex;gap:11px;align-items:flex-start;font-size:13px;color:#8a531a;font-weight:500;line-height:1.45}
+.uncert.hidden{display:none}
+.uncert svg{flex:0 0 auto;margin-top:1px}
+.uncert b{font-weight:700}
+
+/* ---------- gate ---------- */
+.section-h{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:26px 4px 11px}
+.gate{display:flex;gap:9px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:600;border:1px solid}
+.chip.pass{background:var(--confident-bg);color:var(--confident);border-color:#bcdcc9}
+.chip.fail{background:var(--gap-bg);color:var(--gap);border-color:#e6bdb8}
+.chip.unk{background:var(--orange-bg);color:var(--orange);border-color:var(--orange-line)}
+.chip .ic{font-family:'Spline Sans Mono';font-weight:600}
+
+/* ---------- factors ---------- */
+.factors{padding:6px 0}
+.frow{display:grid;grid-template-columns:170px 1fr 56px;gap:16px;align-items:center;padding:14px 22px;border-top:1px solid var(--line)}
+.frow:first-child{border-top:none}
+.fname{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.fweight{font-size:11px;color:var(--ink-faint);font-weight:600}
+.fbar-wrap{position:relative}
+.fbar{height:9px;border-radius:6px;background:var(--grey-bg);overflow:hidden}
+.fbar .fill{height:100%;border-radius:6px;transition:width .45s ease}
+.fill.good{background:#3c8d64}
+.fill.mid{background:#c9a227}
+.fill.low{background:#c2685c}
+.frat{font-size:12px;color:var(--ink-soft);margin-top:6px;font-weight:500;line-height:1.4}
+.fscore{text-align:right;font-weight:600;font-size:17px}
+.fscore .pp{font-size:11px;color:var(--ink-faint)}
+
+/* missing row */
+.frow.missing{background:var(--orange-bg)}
+.frow.missing .fname{color:#8a531a}
+.miss-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.05em}
+.fillbtn{font-family:inherit;font-size:12px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--orange-line);border-radius:8px;padding:7px 11px;cursor:pointer;transition:.15s;white-space:nowrap}
+.fillbtn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.frow.missing .fscore{font-size:13px;color:var(--orange);font-weight:700}
+
+/* footer actions */
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:14px}
+.completeness{font-size:12.5px;color:var(--ink-soft);font-weight:500}
+.completeness b{color:var(--ink);font-weight:700}
+.reset{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink-soft);background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.reset:hover{border-color:var(--ink-faint);color:var(--ink)}
+.note{font-size:11.5px;color:var(--ink-faint);margin-top:18px;line-height:1.5;text-align:center;font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brief">
+    <div>
+      <div class="kicker">Open Demand · DEM-2041</div>
+      <div class="role">Senior Backend Engineer · Java / Spring</div>
+      <div class="client">Nordic fintech client · Oslo, hybrid 2d/wk · start within 4 weeks · cap 1 150 NOK/hr</div>
+    </div>
+    <div class="cand">
+      <div class="name">Marek N.</div>
+      <div class="tag">Applied · PL nearshore bench</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hero">
+      <div class="score-block">
+        <div class="score-label">Match</div>
+        <div class="score-range mono"><span id="lo">—</span><span style="color:var(--ink-faint);font-weight:400">–</span><span id="hi">—</span><span class="pct">%</span></div>
+        <div class="est">best estimate <b class="mono" id="mid">—%</b></div>
+      </div>
+      <div class="gauge-block">
+        <div class="gauge">
+          <div class="floor" id="g-floor"></div>
+          <div class="band" id="g-band"></div>
+        </div>
+        <div class="gauge-scale"><span>0</span><span>50</span><span>100</span></div>
+        <div class="gauge-legend">
+          <span><i class="dot c"></i> confirmed score floor</span>
+          <span><i class="dot o"></i> swing from missing data</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="uncert" id="uncert">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="#c97a1b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div id="uncert-text"></div>
+    </div>
+  </div>
+
+  <div class="section-h">Hard gate · must pass</div>
+  <div class="gate">
+    <span class="chip pass"><span class="ic">✓</span> Available in 3 wks</span>
+    <span class="chip pass"><span class="ic">✓</span> Hybrid OK (relocates)</span>
+    <span class="chip pass"><span class="ic">✓</span> Rate 980 / 1 150</span>
+    <span class="chip unk"><span class="ic">?</span> Norwegian — unknown</span>
+    <span class="chip pass"><span class="ic">✓</span> EU work auth</span>
+  </div>
+
+  <div class="section-h">Weighted factors</div>
+  <div class="card factors" id="factors"></div>
+
+  <div class="foot">
+    <div class="completeness">Data completeness <b class="mono" id="complete">—%</b> of weighting confirmed</div>
+    <button class="reset" onclick="resetAll()">Reset to as-received</button>
+  </div>
+
+  <div class="note">Prototype · scores illustrative. The band is <b>weighted-known scoring</b>: floor = missing factors assumed worst-case, ceiling = best-case. Filling a missing factor narrows the band and clears its orange flag.</div>
+
+</div>
+
+<script>
+const FACTORS = [
+  {key:'tech', name:'Core stack overlap', detail:'Java, Spring Boot, REST', weight:30, score:88, rationale:'Strong: Java 11+ & Spring Boot across 3 recent roles; REST + Kafka present.'},
+  {key:'sen',  name:'Seniority / years',  detail:'8+ yrs required',        weight:20, score:92, rationale:'9 yrs backend, 4 as senior/lead. Above bar.'},
+  {key:'dom',  name:'Domain — fintech',   detail:'payments / banking',      weight:15, score:78, rationale:'2 yrs at a PL payments scale-up; no Nordic-market exposure.'},
+  {key:'role', name:'Role-type fit',      detail:'hands-on senior, some lead',weight:10, score:72, rationale:'Mostly IC; lead experience limited to small squads.'},
+  {key:'cloud',name:'Cloud — Azure',      detail:'5 yrs asked',             weight:10, score:42, rationale:'GAP: AWS-heavy CV, ~1 yr Azure. Trainable but below ask.'},
+  {key:'rec',  name:'Skill recency',      detail:'is the stack current?',   weight:10, score:null, rationale:'No data — CV undated on last Java project. Confirm current vs legacy.'},
+  {key:'cert', name:'Certifications',     detail:'nice-to-have',            weight:5,  score:null, rationale:'No data — not listed; ask in screening call.'},
+];
+
+let state = FACTORS.map(f=>({...f}));
+
+function render(){
+  const totalW = state.reduce((s,f)=>s+f.weight,0);
+  const knownW = state.filter(f=>f.score!=null).reduce((s,f)=>s+f.weight,0);
+  const missW  = totalW - knownW;
+  const knownEarned = state.filter(f=>f.score!=null).reduce((s,f)=>s+f.weight*f.score/100,0);
+
+  const lo = (knownEarned/totalW)*100;
+  const hi = ((knownEarned + missW)/totalW)*100;   // missing assumed = 100
+  const mid = (lo+hi)/2;
+
+  document.getElementById('lo').textContent = Math.round(lo);
+  document.getElementById('hi').textContent = Math.round(hi);
+  document.getElementById('mid').textContent = Math.round(mid)+'%';
+  document.getElementById('complete').textContent = Math.round(knownW/totalW*100)+'%';
+
+  document.getElementById('g-floor').style.width = lo+'%';
+  const band = document.getElementById('g-band');
+  band.style.left = lo+'%';
+  band.style.width = (hi-lo)+'%';
+
+  // uncertainty banner
+  const missing = state.filter(f=>f.score==null);
+  const u = document.getElementById('uncert');
+  if(missing.length){
+    u.classList.remove('hidden');
+    const names = missing.map(m=>m.name.toLowerCase()).join(' + ');
+    document.getElementById('uncert-text').innerHTML =
+      `<b>${Math.round(hi-lo)}-point swing from missing data.</b> Confident on ${Math.round(knownW/totalW*100)}% of the weighting. Resolve <b>${names}</b> to tighten the score.`;
+  } else {
+    u.classList.add('hidden');
+  }
+
+  // factor rows
+  const wrap = document.getElementById('factors');
+  wrap.innerHTML='';
+  state.forEach((f,i)=>{
+    const row=document.createElement('div');
+    if(f.score==null){
+      row.className='frow missing';
+      row.innerHTML=`
+        <div class="fname">${f.name}<span class="fweight">weight ${f.weight}</span></div>
+        <div>
+          <div class="miss-tag">⬤ no data — orange</div>
+          <div class="frat">${f.rationale}</div>
+        </div>
+        <div style="text-align:right"><button class="fillbtn" onclick="fill(${i})">+ add data</button></div>`;
+    }else{
+      const cls = f.score>=70?'good':f.score>=50?'mid':'low';
+      row.className='frow';
+      row.innerHTML=`
+        <div class="fname">${f.name}<span class="fweight">weight ${f.weight} · ${f.detail}</span></div>
+        <div class="fbar-wrap">
+          <div class="fbar"><div class="fill ${cls}" style="width:${f.score}%"></div></div>
+          <div class="frat">${f.rationale}</div>
+        </div>
+        <div class="fscore mono">${f.score}<span class="pp">/100</span></div>`;
+    }
+    wrap.appendChild(row);
+  });
+}
+
+// simulate data arriving for a missing factor
+const INCOMING = {rec:{score:80, rationale:'Confirmed: last Java/Spring project ended 2 months ago. Current.'},
+                  cert:{score:55, rationale:'Confirmed: Oracle Java SE cert (2021); no cloud certs.'}};
+function fill(i){
+  const f=state[i];
+  const inc=INCOMING[f.key]||{score:75,rationale:'Confirmed in screening.'};
+  f.score=inc.score; f.rationale=inc.rationale;
+  render();
+}
+function resetAll(){ state=FACTORS.map(f=>({...f})); render(); }
+render();
+</script>
+</body>
+</html>

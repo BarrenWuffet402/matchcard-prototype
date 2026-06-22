@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thin Compliant Outreach — matchcard.no</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+:root{
+  --ink:#16202e; --ink-soft:#566175; --ink-faint:#8a93a3;
+  --paper:#f6f4ef; --card:#fff; --line:#e6e2d8; --navy:#1f3a5f;
+  --confident:#2f7a55; --confident-bg:#e5f0e9;
+  --orange:#c97a1b; --orange-bg:#fbeedb; --orange-line:#e9b772;
+  --gap:#b0473e; --gap-bg:#f6e2df; --grey-bg:#eeebe3;
+  --purple:#5b4a86; --purple-bg:#eae6f3;
+  --shadow:0 1px 0 rgba(22,32,46,.04), 0 8px 30px -18px rgba(22,32,46,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;
+  background:radial-gradient(120% 80% at 100% 0%, #efeadf 0%, transparent 55%), var(--paper);
+  color:var(--ink);-webkit-font-smoothing:antialiased;padding:34px 18px 64px;min-height:100vh}
+.mono{font-family:'Spline Sans Mono',monospace}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:25px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.lede{font-size:14px;color:var(--ink-soft);font-weight:500;line-height:1.5;margin-bottom:26px;max-width:680px}
+.lede b{color:var(--ink);font-weight:700}
+
+.stage{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:30px 2px 12px;display:flex;align-items:center;gap:10px}
+.stage .n{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}
+
+/* two tier panel */
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(max-width:680px){.tiers{grid-template-columns:1fr}}
+.tier{border-radius:15px;border:1px solid var(--line);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.tierh{padding:14px 17px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.tier.thin .tierh{background:var(--orange-bg);color:#8a531a;border-bottom:1px solid var(--orange-line)}
+.tier.rich .tierh{background:var(--confident-bg);color:var(--confident);border-bottom:1px solid #bcdcc9}
+.tierh .badge{font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:6px}
+.tier.thin .badge{background:#fff;color:var(--orange);border:1px solid var(--orange-line)}
+.tier.rich .badge{background:#fff;color:var(--confident);border:1px solid #bcdcc9}
+.tierb{padding:15px 17px}
+.field{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:13px;font-weight:600;border-top:1px solid var(--line)}
+.field:first-child{border-top:none}
+.field .ic{flex:0 0 auto;width:16px;text-align:center}
+.field.have .ic{color:var(--confident)} .field.have{color:var(--ink)}
+.field.never{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:#cbd0d8}
+.field.never .ic{color:var(--gap)}
+.basis{margin-top:13px;font-size:11.5px;font-weight:700;padding:9px 11px;border-radius:9px;line-height:1.45}
+.tier.thin .basis{background:#fff;border:1px solid var(--orange-line);color:#8a531a}
+.tier.rich .basis{background:#fff;border:1px solid #bcdcc9;color:var(--confident)}
+.basis span{font-weight:500;color:var(--ink-soft)}
+
+.arrowrow{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0;font-size:12.5px;font-weight:700;color:var(--navy)}
+.arrowrow .pill{background:var(--purple-bg);color:var(--purple);border:1px solid #d3c9e6;border-radius:20px;padding:7px 15px}
+
+/* invite email mock */
+.mail{padding:0}
+.mailbar{background:var(--grey-bg);padding:11px 17px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-soft);font-weight:600;display:flex;flex-direction:column;gap:3px}
+.mailbar b{color:var(--ink);font-weight:700}
+.mailbody{padding:18px 19px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.mailbody p{margin-bottom:11px}
+.mailbody .sig{color:var(--ink-soft);font-weight:500}
+.mailcta{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:11px 20px;border-radius:10px;margin:4px 0 6px}
+.mailfoot{border-top:1px solid var(--line);padding:13px 19px;font-size:11px;color:var(--ink-faint);line-height:1.55;font-weight:500;background:#fcfbf8}
+.mailfoot a{color:var(--navy);font-weight:700}
+
+/* the lure / company intel */
+.lure{padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.lure .big{font-size:30px;flex:0 0 auto}
+.lure .txt{font-size:13.5px;line-height:1.55;color:var(--ink-soft);font-weight:500}
+.lure .txt b{color:var(--ink);font-weight:700}
+
+/* outcomes */
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+@media(max-width:680px){.outcomes{grid-template-columns:1fr}}
+.oc{border-radius:13px;padding:15px 16px;border:1px solid var(--line)}
+.oc h4{font-size:13px;font-weight:800;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.oc p{font-size:12.5px;line-height:1.5;font-weight:500}
+.oc.yes{background:var(--confident-bg);border-color:#bcdcc9}.oc.yes h4{color:var(--confident)}.oc.yes p{color:#2f6048}
+.oc.no{background:var(--orange-bg);border-color:var(--orange-line)}.oc.no h4{color:#8a531a}.oc.no p{color:#8a531a}
+.oc.ignore{background:var(--grey-bg);border-color:var(--line)}.oc.ignore h4{color:var(--ink-soft)}.oc.ignore p{color:var(--ink-soft)}
+
+.rule{background:var(--navy);color:#fff;border-radius:15px;padding:20px 24px;margin-top:14px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.rule li{font-size:13px;line-height:1.5;font-weight:500;color:#d4def0;display:flex;gap:10px;align-items:flex-start}
+.rule li b{color:#fff;font-weight:700}
+.rule li .chk{color:#7fd4a3;flex:0 0 auto;font-weight:800}
+
+.disc{font-size:11.5px;color:var(--ink-faint);margin-top:24px;line-height:1.55;text-align:center;font-weight:500;border-top:1px solid var(--line);padding-top:18px}
+.disc b{color:var(--orange)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Thin Compliant Outreach — the candidate bridge</h1>
+  <div class="lede">How a consultant goes from <b>"never heard of you"</b> to <b>owning a self-maintained card</b> — without you ever silently holding a rich scraped profile. The legally sensitive seam, designed so the compliant path and the product-superior path are the same path.</div>
+
+  <!-- TIERS -->
+  <div class="stage"><span class="n">1</span> Two tiers of data — never one big database</div>
+  <div class="tiers">
+    <div class="tier thin">
+      <div class="tierh">Outreach layer <span class="badge">before consent</span></div>
+      <div class="tierb">
+        <div class="field have"><span class="ic">✓</span> Name (professional)</div>
+        <div class="field have"><span class="ic">✓</span> One business contact point</div>
+        <div class="field have"><span class="ic">✓</span> Public role / seniority signal</div>
+        <div class="field have"><span class="ic">✓</span> Source + date you found it</div>
+        <div class="field never"><span class="ic">✕</span> Full CV / work history</div>
+        <div class="field never"><span class="ic">✕</span> Skills scoring / profiling</div>
+        <div class="field never"><span class="ic">✕</span> Availability / rate</div>
+        <div class="basis">Basis: legitimate interest <span>— documented balancing test, one-time professional approach, easy opt-out, purge if no response.</span></div>
+      </div>
+    </div>
+    <div class="tier rich">
+      <div class="tierh">Card layer <span class="badge">after consent</span></div>
+      <div class="tierb">
+        <div class="field have"><span class="ic">✓</span> Full skills + experience</div>
+        <div class="field have"><span class="ic">✓</span> Match scoring vs. needs</div>
+        <div class="field have"><span class="ic">✓</span> Availability / preferences</div>
+        <div class="field have"><span class="ic">✓</span> Self-maintained by them</div>
+        <div class="field have"><span class="ic">✓</span> They are the data owner</div>
+        <div class="basis">Basis: explicit consent <span>— they created it, they control it, they keep it fresh because it gets them projects. Withdraw any time.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrowrow"><span class="pill">the only bridge between the two tiers is the consultant clicking "create my card"</span></div>
+
+  <!-- THE LURE -->
+  <div class="stage"><span class="n">2</span> The lure — give legal company intel to pull self-onboarding</div>
+  <div class="card lure">
+    <div class="big">🧲</div>
+    <div class="txt">The outreach isn't "please join our database." It leads with the <b>heavily-scraped company intelligence you can legally hold</b> — which Norwegian firms use their stack, who's hiring, what the IT departments look like. A consultant chasing projects <b>wants</b> this. You give away (legal, company-level) intelligence to pull in (consented, self-maintained) candidate data. The exchange is the engine.</div>
+  </div>
+
+  <!-- INVITE EMAIL -->
+  <div class="stage"><span class="n">3</span> The invite — one-time, individualised, opt-out built in</div>
+  <div class="card mail">
+    <div class="mailbar">
+      <div><b>From:</b> NC · matchcard.no</div>
+      <div><b>To:</b> a senior Java consultant (one-time professional contact)</div>
+      <div><b>Subject:</b> 7 Oslo fintechs on your stack are hiring — see who</div>
+    </div>
+    <div class="mailbody">
+      <p>Hi —</p>
+      <p>We map which Norwegian companies are hiring and what they build with. Right now <b>7 Oslo-area firms on Java/Spring + payments</b> are actively staffing — the kind of work you've done.</p>
+      <p>We built matchcard.no so consultants can see this and put themselves in front of it. You make a card once; when a matching project comes up, you decide whether to show interest. Your details stay yours and stay private until <i>you</i> choose to reveal them.</p>
+      <a class="mailcta" href="#">See the 7 companies →</a>
+      <p class="sig">— The NC team<br>matchcard.no</p>
+    </div>
+    <div class="mailfoot">
+      You're receiving this once because your public professional profile matched work we broker. We hold only your name, this contact, and a public role signal — <a href="#">see exactly what we hold</a>. Not interested? <a href="#">One-click opt out</a> and we delete it. We won't email again without your say-so.
+    </div>
+  </div>
+
+  <!-- OUTCOMES -->
+  <div class="stage"><span class="n">4</span> Three outcomes — all compliant by design</div>
+  <div class="outcomes">
+    <div class="oc yes">
+      <h4>✓ Creates a card</h4>
+      <p>Consent captured. They become the data owner. Rich profile exists only now — and they keep it fresh because it gets them projects.</p>
+    </div>
+    <div class="oc no">
+      <h4>⊘ Opts out</h4>
+      <p>One click. You delete the thin record and log the suppression so they're never contacted again. Clean.</p>
+    </div>
+    <div class="oc ignore">
+      <h4>— Ignores it</h4>
+      <p>No response → the thin record auto-purges after a set window. You never silently accumulate a shadow database of non-consenters.</p>
+    </div>
+  </div>
+
+  <!-- THE RULE -->
+  <div class="rule">
+    <h3>The non-negotiables that keep this clean</h3>
+    <ul>
+      <li><span class="chk">✓</span><span><b>Thin before, rich after.</b> No skills, scoring, CV, or availability on anyone who hasn't created a card. The rich layer is consent-gated, full stop.</span></li>
+      <li><span class="chk">✓</span><span><b>Companies scraped wide, people invited.</b> Company-level intel is your engine and is low-risk; individuals are never mass-held — they self-onboard.</span></li>
+      <li><span class="chk">✓</span><span><b>Opt-out and "what we hold" in every contact.</b> Transparency and suppression aren't a footer afterthought — they're load-bearing.</span></li>
+      <li><span class="chk">✓</span><span><b>Non-responders purge.</b> Silence is not consent and not retention. The thin layer has a short, documented shelf life.</span></li>
+      <li><span class="chk">✓</span><span><b>DPIA + lawful-basis review with Norwegian counsel before any candidate data is touched.</b> The build follows the legal design, not the reverse.</span></li>
+    </ul>
+  </div>
+
+  <div class="disc">Prototype showcase · illustrative content. This depicts a compliant <b>design pattern</b> — it is not legal advice. Norway's Datatilsynet actively enforces in recruitment/sourcing; engage a Norwegian privacy lawyer to run the DPIA and validate your lawful basis <b>before</b> collecting candidate data.</div>
+
+</div>
+</body>
+</html>

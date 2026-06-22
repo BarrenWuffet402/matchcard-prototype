@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Intelligence Radar — matchcard.no</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+:root{
+  --ink:#16202e; --ink-soft:#566175; --ink-faint:#8a93a3;
+  --paper:#f6f4ef; --card:#fff; --line:#e6e2d8; --navy:#1f3a5f;
+  --confident:#2f7a55; --confident-bg:#e5f0e9;
+  --orange:#c97a1b; --orange-bg:#fbeedb; --orange-line:#e9b772;
+  --gap:#b0473e; --gap-bg:#f6e2df; --grey-bg:#eeebe3;
+  --purple:#5b4a86; --purple-bg:#eae6f3;
+  --hot:#c0392b; --hot-bg:#fbe6e3;
+  --shadow:0 1px 0 rgba(22,32,46,.04), 0 8px 30px -18px rgba(22,32,46,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;
+  background:radial-gradient(120% 80% at 100% 0%, #efeadf 0%, transparent 55%), var(--paper);
+  color:var(--ink);-webkit-font-smoothing:antialiased;padding:34px 18px 64px;min-height:100vh}
+.mono{font-family:'Spline Sans Mono',monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:25px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.lede{font-size:14px;color:var(--ink-soft);font-weight:500;line-height:1.5;margin-bottom:8px;max-width:720px}
+.lede b{color:var(--ink);font-weight:700}
+.safe{display:inline-flex;align-items:center;gap:7px;background:var(--confident-bg);color:var(--confident);border:1px solid #bcdcc9;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;margin-bottom:24px}
+
+.stage{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:30px 2px 12px;display:flex;align-items:center;gap:10px}
+.stage .n{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}
+
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+@media(max-width:680px){.sources{grid-template-columns:1fr}}
+.sig{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px;box-shadow:var(--shadow)}
+.sig .top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.sig .ico{font-size:19px}
+.sig .nm{font-weight:800;font-size:13.5px}
+.sig .ex{font-size:12px;color:var(--ink-soft);line-height:1.5;font-weight:500}
+.sig .tells{font-size:11px;color:var(--navy);font-weight:700;margin-top:9px;background:#eef1f6;border:1px solid #d8e0ec;border-radius:7px;padding:6px 9px;line-height:1.4}
+.sig .tells span{color:var(--ink-faint);font-weight:600}
+
+.pipe{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0;flex-wrap:wrap}
+.pipe .box{background:var(--purple-bg);color:var(--purple);border:1px solid #d3c9e6;border-radius:10px;padding:9px 14px;font-size:12.5px;font-weight:700}
+.pipe .ar{color:var(--ink-faint);font-size:16px;font-weight:800}
+
+.intent{padding:18px 20px}
+.intent .ih{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin-bottom:14px}
+.srow{display:grid;grid-template-columns:200px 1fr 54px;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:none}
+@media(max-width:680px){.srow{grid-template-columns:130px 1fr 46px}}
+.sname{font-size:13px;font-weight:700}.sname small{display:block;color:var(--ink-faint);font-weight:600;font-size:10.5px}
+.sbar{height:8px;border-radius:5px;background:var(--grey-bg);overflow:hidden}
+.sbar .f{height:100%;border-radius:5px;background:linear-gradient(90deg,#c97a1b,#c0392b)}
+.spts{font-family:'Spline Sans Mono';font-size:13px;font-weight:600;text-align:right;color:var(--ink-soft)}
+.itotal{display:flex;justify-content:space-between;align-items:center;margin-top:15px;background:var(--hot-bg);border:1px solid #e8b3ab;border-radius:11px;padding:13px 16px}
+.itotal .lbl{font-size:13px;font-weight:700;color:var(--hot)}
+.itotal .val{font-family:'Spline Sans Mono';font-size:24px;font-weight:600;color:var(--hot)}
+.itotal .val small{font-size:13px;color:#b06a61}
+
+.ccard{max-width:560px;margin:0 auto}
+.cc-banner{background:linear-gradient(135deg,var(--navy),#34598a);color:#fff;padding:18px 22px;position:relative}
+.cc-banner .unclaimed{position:absolute;top:16px;right:18px;background:var(--orange-bg);color:#8a531a;border:1px solid var(--orange-line);font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:6px}
+.cc-banner .cnm{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.cc-banner .cmeta{font-size:12.5px;color:#bcd0e8;font-weight:600;margin-top:5px}
+.cc-banner .hotpill{display:inline-flex;align-items:center;gap:6px;background:var(--hot);color:#fff;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:7px;margin-top:11px}
+.cc-body{padding:18px 22px}
+.cc-sec{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:4px 0 9px}
+.stacks{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.st{background:#eef1f6;color:var(--navy);border:1px solid #d8e0ec;font-size:12px;font-weight:700;padding:5px 11px;border-radius:7px}
+.signals-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.sl{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;font-weight:500;color:var(--ink-soft);line-height:1.45}
+.sl .dot{width:7px;height:7px;border-radius:50%;background:var(--hot);flex:0 0 auto;margin-top:5px}
+.sl b{color:var(--ink);font-weight:700}
+.prefill{font-size:11px;color:var(--ink-faint);font-weight:600;font-style:italic;border-top:1px dashed var(--line);padding-top:11px;margin-bottom:15px;line-height:1.5}
+.matched{background:var(--confident-bg);border:1px solid #bcdcc9;border-radius:11px;padding:13px 15px;margin-bottom:16px}
+.matched .mh{font-size:12px;font-weight:800;color:var(--confident);margin-bottom:5px}
+.matched .mt{font-size:12.5px;color:#2f6048;font-weight:600;line-height:1.45}
+.matched .mt b{font-weight:800}
+.claimbtn{display:block;width:100%;text-align:center;background:var(--navy);color:#fff;border:none;font-family:inherit;font-size:14px;font-weight:800;padding:14px;border-radius:11px;cursor:pointer;transition:.15s}
+.claimbtn:hover{background:#16314f}
+.claimsub{text-align:center;font-size:11px;color:var(--ink-faint);font-weight:600;margin-top:9px;line-height:1.45}
+
+.flip{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(max-width:680px){.flip{grid-template-columns:1fr}}
+.flipc{border-radius:13px;padding:16px 17px;border:1px solid var(--line)}
+.flipc.them{background:var(--purple-bg);border-color:#d3c9e6}
+.flipc.you{background:var(--hot-bg);border-color:#e8b3ab}
+.flipc h4{font-size:13px;font-weight:800;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.flipc.them h4{color:var(--purple)} .flipc.you h4{color:var(--hot)}
+.flipc ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.flipc li{font-size:12.5px;line-height:1.5;font-weight:600;display:flex;gap:8px;align-items:flex-start}
+.flipc.them li{color:#4a3d6e} .flipc.you li{color:#9a3328}
+.flipc li::before{content:"→";font-weight:800;flex:0 0 auto}
+
+.rule{background:var(--navy);color:#fff;border-radius:15px;padding:20px 24px;margin-top:30px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.rule li{font-size:13px;line-height:1.5;font-weight:500;color:#d4def0;display:flex;gap:10px;align-items:flex-start}
+.rule li b{color:#fff;font-weight:700}
+.rule li .chk{color:#7fd4a3;flex:0 0 auto;font-weight:800}
+.disc{font-size:11.5px;color:var(--ink-faint);margin-top:24px;line-height:1.55;text-align:center;font-weight:500;border-top:1px solid var(--line);padding-top:18px}
+.disc b{color:var(--orange)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Company Intelligence Radar</h1>
+  <div class="lede">The half you can build <b>now</b>, legally and aggressively. Scrape company-level signals → score hiring intent → pre-fill a company card → invite-to-claim. The claim is both <b>ownership</b> and the <b>hiring signal</b> you set out to capture. This is the cold-start seed for the whole marketplace.</div>
+  <div class="safe">✓ Company-level data — largely not personal data, low GDPR risk vs. the candidate side</div>
+
+  <div class="stage"><span class="n">1</span> Signals to scrape — the raw radar</div>
+  <div class="sources">
+    <div class="sig">
+      <div class="top"><span class="ico">📋</span><span class="nm">Open roles</span></div>
+      <div class="ex">Career pages, job boards, LinkedIn jobs. The loudest signal — they're already hiring.</div>
+      <div class="tells">Tells you: <span>stack, seniority, team gaps, urgency (repost age)</span></div>
+    </div>
+    <div class="sig">
+      <div class="top"><span class="ico">🏛️</span><span class="nm">Public tenders</span></div>
+      <div class="ex">Doffin / TED. Public-sector & large-contract needs, often months ahead of staffing.</div>
+      <div class="tells">Tells you: <span>upcoming projects, scale, timeline, budget bands</span></div>
+    </div>
+    <div class="sig">
+      <div class="top"><span class="ico">💰</span><span class="nm">Funding & growth</span></div>
+      <div class="ex">Funding rounds, expansion news, new-office announcements. Hiring follows money.</div>
+      <div class="tells">Tells you: <span>likely to staff up in 1–3 months — pre-request window</span></div>
+    </div>
+    <div class="sig">
+      <div class="top"><span class="ico">⚙️</span><span class="nm">Tech footprint</span></div>
+      <div class="ex">Job-ad keywords, GitHub orgs, tech-stack detectors, engineering blogs.</div>
+      <div class="tells">Tells you: <span>what they build with → which consultants fit</span></div>
+    </div>
+    <div class="sig">
+      <div class="top"><span class="ico">👥</span><span class="nm">Org shape</span></div>
+      <div class="ex">Public team size, recent departures, leadership changes, dept structure.</div>
+      <div class="tells">Tells you: <span>gaps, churn, a new CTO who'll rebuild a team</span></div>
+    </div>
+    <div class="sig">
+      <div class="top"><span class="ico">🏢</span><span class="nm">Firmographics</span></div>
+      <div class="ex">Brønnøysund registry, size, sector, revenue. The base filter for "right-size to hire consultants."</div>
+      <div class="tells">Tells you: <span>is this even a target? private vs. public</span></div>
+    </div>
+  </div>
+
+  <div class="pipe">
+    <span class="box">raw signals</span><span class="ar">→</span>
+    <span class="box">dedupe + resolve to one company</span><span class="ar">→</span>
+    <span class="box">score hiring intent</span><span class="ar">→</span>
+    <span class="box">pre-filled card</span>
+  </div>
+
+  <div class="stage"><span class="n">2</span> From noise to a hiring-intent score</div>
+  <div class="card intent">
+    <div class="ih">Example · Nordfjord Pay AS — why the radar flags them hot</div>
+    <div class="srow"><div class="sname">Open roles <small>3 backend, reposted 21d</small></div><div class="sbar"><div class="f" style="width:90%"></div></div><div class="spts">+34</div></div>
+    <div class="srow"><div class="sname">Funding <small>Series B, 6 wks ago</small></div><div class="sbar"><div class="f" style="width:78%"></div></div><div class="spts">+24</div></div>
+    <div class="srow"><div class="sname">Stack match <small>Java/Spring + payments</small></div><div class="sbar"><div class="f" style="width:70%"></div></div><div class="spts">+18</div></div>
+    <div class="srow"><div class="sname">Org churn <small>new CTO, 2 mo</small></div><div class="sbar"><div class="f" style="width:50%"></div></div><div class="spts">+13</div></div>
+    <div class="srow"><div class="sname">Recency <small>signals all &lt;30d old</small></div><div class="sbar"><div class="f" style="width:42%"></div></div><div class="spts">+8</div></div>
+    <div class="itotal"><span class="lbl">🔥 Hiring-intent score</span><span class="val">97<small>/100 — act now</small></span></div>
+  </div>
+
+  <div class="stage"><span class="n">3</span> The pre-filled company card — claiming is one click, not a blank form</div>
+  <div class="card ccard">
+    <div class="cc-banner">
+      <span class="unclaimed">● Unclaimed</span>
+      <div class="cnm">Nordfjord Pay AS</div>
+      <div class="cmeta">Fintech · payments · Oslo · ~80 employees · private</div>
+      <div class="hotpill">🔥 High hiring intent · 97</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-sec">Tech footprint <span style="color:var(--ink-faint);font-weight:600">(scraped)</span></div>
+      <div class="stacks"><span class="st">Java</span><span class="st">Spring Boot</span><span class="st">Kafka</span><span class="st">Azure</span><span class="st">Postgres</span></div>
+      <div class="cc-sec">Why we flagged you</div>
+      <div class="signals-list">
+        <div class="sl"><span class="dot"></span><span><b>3 backend roles open</b>, reposted 3 weeks ago — staffing is slow or stuck.</span></div>
+        <div class="sl"><span class="dot"></span><span><b>Series B closed 6 weeks ago</b> — growth hiring usually follows.</span></div>
+        <div class="sl"><span class="dot"></span><span><b>New CTO started 2 months ago</b> — teams often get rebuilt.</span></div>
+      </div>
+      <div class="prefill">Pre-filled from public sources on 31 May. Claim the card to correct anything, control what's shown, and see who's interested.</div>
+      <div class="matched">
+        <div class="mh">✦ 4 consultants already match your needs</div>
+        <div class="mt">Senior Java/payments people are <b>available now</b> and fit how we've profiled you. Claim your card to see who they are.</div>
+      </div>
+      <button class="claimbtn">Claim Nordfjord Pay AS →</button>
+      <div class="claimsub">Free to claim · you control the card · see matched consultants the moment you do</div>
+    </div>
+  </div>
+
+  <div class="stage"><span class="n">4</span> The claim does two things at once</div>
+  <div class="flip">
+    <div class="flipc them">
+      <h4>👤 What the company gets</h4>
+      <ul>
+        <li>Control of how they appear to a market of available consultants</li>
+        <li>Sight of the matched people who fit, the moment they claim</li>
+        <li>A standing channel to a warm, pre-qualified talent pool</li>
+      </ul>
+    </div>
+    <div class="flipc you">
+      <h4>🔥 What you capture</h4>
+      <ul>
+        <li>The hiring signal — claiming a hot card <b>is</b> them confirming intent</li>
+        <li>A live, structured demand object instead of a buried email</li>
+        <li>The relationship, by utility — not by a recruiter's call volume</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pipe" style="margin-top:18px">
+    <span class="box">claim</span><span class="ar">→</span>
+    <span class="box">post a project card</span><span class="ar">→</span>
+    <span class="box">consultants show interest</span><span class="ar">→</span>
+    <span class="box" style="background:var(--hot-bg);color:var(--hot);border-color:#e8b3ab">demand flows — bottleneck solved</span>
+  </div>
+
+  <div class="rule">
+    <h3>Why this is the right cold-start engine</h3>
+    <ul>
+      <li><span class="chk">✓</span><span><b>Legally buildable today.</b> Company-level signals are low-risk; you don't wait on candidate-consent infrastructure to start.</span></li>
+      <li><span class="chk">✓</span><span><b>It's the bait for the candidate side.</b> "7 Oslo fintechs on your stack are hiring" is exactly what pulls consultants to self-onboard.</span></li>
+      <li><span class="chk">✓</span><span><b>You're already the liquidity.</b> Seed project cards from briefs on your desk now; you don't launch into an empty quadrant.</span></li>
+      <li><span class="chk">✓</span><span><b>Claim = ownership + signal.</b> The single action that makes the data theirs is the same action that surfaces the need you'd otherwise never see.</span></li>
+      <li><span class="chk">✓</span><span><b>Confidant by utility, not willpower.</b> A card a client opens weekly replaces the hardcore-sales call cadence you said this otherwise needs.</span></li>
+    </ul>
+  </div>
+
+  <div class="disc">Prototype showcase · illustrative content. Company-level intelligence is far lower-risk than candidate data, but a named individual contact in a business capacity and unsolicited B2B electronic marketing still carry rules under GDPR and Norwegian <b>markedsføringsloven</b> — keep outreach relevant, individualised, and opt-out-respecting, and fold this into the same legal review as the candidate side.</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>matchcard.no — Dev Index</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+:root{
+  --ink:#16202e; --ink-soft:#566175; --ink-faint:#8a93a3;
+  --paper:#f6f4ef; --card:#fff; --line:#e6e2d8; --navy:#1f3a5f;
+  --shadow:0 1px 0 rgba(22,32,46,.04), 0 8px 30px -18px rgba(22,32,46,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Hanken Grotesk',system-ui,sans-serif;
+  background:radial-gradient(120% 80% at 100% 0%, #efeadf 0%, transparent 55%), var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  padding:48px 20px 80px;
+  min-height:100vh;
+}
+.wrap{max-width:680px;margin:0 auto}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin-bottom:10px}
+h1{font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--navy);margin-bottom:6px}
+.sub{font-size:14px;color:var(--ink-soft);font-weight:500;margin-bottom:40px}
+.grid{display:grid;gap:10px}
+a.card{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 20px;
+  text-decoration:none;
+  color:var(--ink);
+  box-shadow:var(--shadow);
+  transition:border-color .15s, box-shadow .15s;
+}
+a.card:hover{border-color:#b0aaa0;box-shadow:0 1px 0 rgba(22,32,46,.06), 0 12px 36px -16px rgba(22,32,46,.55)}
+.card-left .label{font-size:15px;font-weight:700;margin-bottom:3px}
+.card-left .desc{font-size:12.5px;color:var(--ink-soft);font-weight:500}
+.arrow{color:var(--ink-faint);font-size:18px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">matchcard.no</div>
+  <h1>Dev Index</h1>
+  <p class="sub">All views in one place</p>
+  <div class="grid">
+    <a class="card" href="demand-intake.html">
+      <div class="card-left">
+        <div class="label">Demand Intake</div>
+        <div class="desc">Capture a new job demand</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="match-results.html">
+      <div class="card-left">
+        <div class="label">Match Results</div>
+        <div class="desc">Ranked candidate list for a demand</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="match-view.html">
+      <div class="card-left">
+        <div class="label">Match View</div>
+        <div class="desc">Detailed candidate-to-role match card</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="enriched-company-card.html">
+      <div class="card-left">
+        <div class="label">Enriched Company Card</div>
+        <div class="desc">Company profile with enriched data</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="company-radar.html">
+      <div class="card-left">
+        <div class="label">Company Intelligence Radar</div>
+        <div class="desc">Hiring signals and company intelligence</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="thin-outreach.html">
+      <div class="card-left">
+        <div class="label">Thin Outreach</div>
+        <div class="desc">Compliant outreach message composer</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+</div>
+</body>
+</html>

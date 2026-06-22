@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match Results — Norway-Consulting</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+:root{
+  --ink:#16202e; --ink-soft:#566175; --ink-faint:#8a93a3;
+  --paper:#f6f4ef; --card:#fff; --line:#e6e2d8; --navy:#1f3a5f;
+  --confident:#2f7a55; --confident-bg:#e5f0e9;
+  --orange:#c97a1b; --orange-bg:#fbeedb; --orange-line:#e9b772;
+  --gap:#b0473e; --gap-bg:#f6e2df; --grey-bg:#eeebe3;
+  --shadow:0 1px 0 rgba(22,32,46,.04), 0 8px 30px -18px rgba(22,32,46,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;
+  background:radial-gradient(120% 80% at 100% 0%, #efeadf 0%, transparent 55%), var(--paper);
+  color:var(--ink);-webkit-font-smoothing:antialiased;padding:32px 18px 64px;min-height:100vh}
+.mono{font-family:'Spline Sans Mono',monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:920px;margin:0 auto}
+
+/* demand header */
+.demand{background:var(--navy);color:#fff;border-radius:16px;padding:20px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.demand .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9fb6d4;font-weight:700;margin-bottom:7px}
+.demand .role{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.demand .ess{font-size:13.5px;color:#d4def0;margin-top:8px;font-weight:500;line-height:1.45;max-width:640px}
+.demand .musts{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.demand .m{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:7px}
+.demand .clock{position:absolute;top:20px;right:24px;text-align:right}
+.demand .clock .d{font-size:12px;font-weight:700;background:var(--gap);padding:5px 10px;border-radius:7px;display:inline-block}
+.demand .clock .s{font-size:11px;color:#9fb6d4;margin-top:5px;font-weight:600}
+
+/* controls */
+.controls{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px;flex-wrap:wrap;gap:12px}
+.count{font-size:13px;color:var(--ink-soft);font-weight:600}
+.count b{color:var(--ink);font-weight:800}
+.sorts{display:flex;gap:6px;background:var(--grey-bg);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.sorts button{font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-soft);background:none;border:none;padding:6px 12px;border-radius:7px;cursor:pointer}
+.sorts button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* rows */
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.rhead{display:grid;grid-template-columns:38px 1fr 168px auto;gap:16px;align-items:center;padding:15px 18px;cursor:pointer}
+@media(max-width:680px){.rhead{grid-template-columns:30px 1fr;gap:10px}.rhead .gaugecol,.rhead .contactcol{grid-column:2}}
+.rank{font-family:'Spline Sans Mono';font-size:19px;font-weight:600;color:var(--ink-faint);text-align:center}
+.who .nm{font-size:16px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.src{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#eef1f6;color:var(--navy);border:1px solid #d8e0ec;letter-spacing:.02em}
+.src.bench{background:var(--confident-bg);color:var(--confident);border-color:#bcdcc9}
+.src.pl{background:#eae6f3;color:#5b4a86;border-color:#d3c9e6}
+.who .meta{font-size:12.5px;color:var(--ink-soft);margin-top:5px;font-weight:500;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cdot{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700}
+.cdot i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cdot.full i{background:var(--confident)} .cdot.full{color:var(--confident)}
+.cdot.part i{background:var(--orange)} .cdot.part{color:var(--orange)}
+.gateflag{font-size:11px;font-weight:700;color:var(--orange);display:inline-flex;gap:4px;align-items:center}
+
+/* mini gauge */
+.gaugecol{min-width:0}
+.gband{font-family:'Spline Sans Mono';font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;gap:3px}
+.gband .pc{font-size:11px;color:var(--ink-faint)}
+.mini{height:9px;border-radius:6px;background:var(--grey-bg);position:relative;overflow:hidden;border:1px solid var(--line);margin-top:6px}
+.mini .floor{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#2f7a55,#3c8d64)}
+.mini .swing{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--orange-bg),var(--orange-bg) 5px,#f7e3c3 5px,#f7e3c3 10px);border-right:2px solid var(--orange-line)}
+.estsm{font-size:11px;color:var(--ink-faint);font-weight:600;margin-top:5px}
+
+/* contact */
+.contactcol{display:flex;gap:8px;align-items:center}
+.cbtn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12.5px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;transition:.15s;white-space:nowrap}
+.cbtn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cbtn svg{flex:0 0 auto}
+.caret{color:var(--ink-faint);font-size:13px;transition:transform .2s;justify-self:end}
+.row.open .caret{transform:rotate(180deg)}
+
+/* expanded detail */
+.detail{display:none;border-top:1px solid var(--line);padding:18px 18px 20px;background:#fcfbf8}
+.row.open .detail{display:block}
+.dgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+@media(max-width:680px){.dgrid{grid-template-columns:1fr}}
+.dh{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin-bottom:11px}
+.gate{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;border:1px solid}
+.chip.pass{background:var(--confident-bg);color:var(--confident);border-color:#bcdcc9}
+.chip.fail{background:var(--gap-bg);color:var(--gap);border-color:#e6bdb8}
+.chip.unk{background:var(--orange-bg);color:var(--orange);border-color:var(--orange-line)}
+.frow{display:grid;grid-template-columns:96px 1fr 40px;gap:11px;align-items:center;padding:6px 0}
+.fn{font-size:12.5px;font-weight:700} .fn small{display:block;color:var(--ink-faint);font-weight:600;font-size:10.5px}
+.fbar{height:7px;border-radius:5px;background:var(--grey-bg);overflow:hidden}
+.fbar .fl{height:100%;border-radius:5px}
+.fl.good{background:#3c8d64}.fl.mid{background:#c9a227}.fl.low{background:#c2685c}
+.fsc{font-family:'Spline Sans Mono';font-size:13px;font-weight:600;text-align:right}
+.fmiss{background:var(--orange-bg);border-radius:7px;padding:6px 9px;font-size:11.5px;font-weight:700;color:var(--orange);grid-column:1/4;display:flex;justify-content:space-between;align-items:center}
+.contactfull{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px}
+.contactfull .ci{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:13.5px;font-weight:600}
+.contactfull .ci svg{color:var(--navy);flex:0 0 auto}
+.contactfull .ci a{color:var(--ink);text-decoration:none}
+.contactfull .ci a:hover{color:var(--navy);text-decoration:underline}
+.actions{display:flex;gap:8px;margin-top:13px}
+.act{flex:1;text-align:center;font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--navy);border:none;border-radius:9px;padding:10px;cursor:pointer}
+.act.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+
+/* filtered out */
+.fhead{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gap);font-weight:700;margin:24px 2px 10px;display:flex;align-items:center;gap:8px}
+.frow-out{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;opacity:.72;margin-bottom:8px}
+.frow-out .nm{font-weight:700;font-size:14px}
+.frow-out .rsn{font-size:12px;font-weight:700;color:var(--gap);background:var(--gap-bg);border:1px solid #e6bdb8;padding:4px 9px;border-radius:7px}
+.note{font-size:11.5px;color:var(--ink-faint);margin-top:22px;line-height:1.5;text-align:center;font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="demand">
+    <div class="clock"><div class="d">CV due in 5d</div><div class="s">recv 26 May</div></div>
+    <div class="kick">Matching against · DEM-2041</div>
+    <div class="role">Senior Backend Engineer · Java / Spring</div>
+    <div class="ess">Essence: own the payments-service rewrite end to end — architecture calls under a regulatory deadline.</div>
+    <div class="musts">
+      <span class="m">● Java / Spring</span><span class="m">● Payments domain</span><span class="m">● Architect ownership</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="count"><b id="cnt">0</b> interested candidates scored · sorted by</div>
+    <div class="sorts">
+      <button class="on" data-s="match" onclick="setSort('match',this)">Best match</button>
+      <button data-s="avail" onclick="setSort('avail',this)">Available first</button>
+      <button data-s="complete" onclick="setSort('complete',this)">Most complete</button>
+    </div>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="fhead">⊘ Filtered out — hard-gate fail</div>
+  <div id="out"></div>
+
+  <div class="note">Prototype · scores & contacts illustrative. Band = weighted-known scoring (floor assumes missing data worst-case, ceiling best-case). Hard-gate fails can't rank, regardless of skill score. Completeness ● = share of factor weight confirmed.</div>
+
+</div>
+
+<script>
+const W = {tech:30, sen:20, dom:15, role:10, cloud:10, rec:10, cert:5};
+const FN = {tech:['Core stack','Java/Spring'], sen:['Seniority','8+ yrs'], dom:['Domain','payments'],
+            role:['Role fit','architect'], cloud:['Cloud','Azure'], rec:['Recency','current?'], cert:['Certs','nice-to-have']};
+
+// gate keys: avail, loc, lang, rate, auth  -> 'pass'|'fail'|'unknown'
+const C = [
+ {name:'Astrid H.', src:'Own bench', cls:'bench', email:'astrid.h@nc.no', phone:'+47 412 33 870',
+  gate:{avail:'pass',loc:'pass',lang:'pass',rate:'pass',auth:'pass'},
+  s:{tech:80,sen:70,dom:86,role:66,cloud:75,rec:85,cert:60}},
+ {name:'Marek N.', src:'PL nearshore', cls:'pl', email:'m.nowak@nc.pl', phone:'+48 601 220 145',
+  gate:{avail:'pass',loc:'pass',lang:'unknown',rate:'pass',auth:'pass'},
+  s:{tech:88,sen:92,dom:78,role:72,cloud:42,rec:80,cert:null}},
+ {name:'Tomasz K.', src:'PL nearshore', cls:'pl', email:'t.kowal@nc.pl', phone:'+48 695 880 312',
+  gate:{avail:'unknown',loc:'pass',lang:'unknown',rate:'pass',auth:'pass'},
+  s:{tech:90,sen:95,dom:70,role:90,cloud:null,rec:null,cert:70}},
+ {name:'Lars B.', src:'Own bench', cls:'bench', email:'lars.b@nc.no', phone:'+47 906 51 224',
+  gate:{avail:'pass',loc:'pass',lang:'pass',rate:'pass',auth:'pass'},
+  s:{tech:60,sen:50,dom:42,role:45,cloud:55,rec:70,cert:null}},
+ {name:'Daniel V.', src:'Market', cls:'', email:'daniel.vik@gmail.com', phone:'+47 488 02 119',
+  gate:{avail:'pass',loc:'unknown',lang:'pass',rate:'unknown',auth:'pass'},
+  s:{tech:75,sen:null,dom:null,role:null,cloud:null,rec:null,cert:null}},
+ {name:'Priya S.', src:'Vendor', cls:'', email:'priya@consultpartner.no', phone:'+47 477 19 600',
+  gate:{avail:'pass',loc:'pass',lang:'pass',rate:'fail',auth:'pass'},
+  s:{tech:92,sen:88,dom:80,role:85,cloud:80,rec:90,cert:85}},
+];
+
+function band(c){
+  let totalW=0,knownW=0,earned=0;
+  for(const k in W){ totalW+=W[k]; if(c.s[k]!=null){knownW+=W[k]; earned+=W[k]*c.s[k]/100;} }
+  const lo=earned/totalW*100, hi=(earned+(totalW-knownW))/totalW*100;
+  return {lo,hi,mid:(lo+hi)/2,complete:knownW/totalW};
+}
+function gateFail(c){ return Object.values(c.gate).includes('fail'); }
+function gateUnknowns(c){ return Object.entries(c.gate).filter(([k,v])=>v==='unknown').map(([k])=>k); }
+const GLBL={avail:'Availability',loc:'Location',lang:'Norwegian',rate:'Rate',auth:'Work auth'};
+
+let sortBy='match';
+function setSort(s,btn){ sortBy=s; document.querySelectorAll('.sorts button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); render(); }
+
+function render(){
+  const live=C.filter(c=>!gateFail(c)).map(c=>({c,b:band(c)}));
+  const out=C.filter(gateFail);
+  live.sort((a,b)=>{
+    if(sortBy==='complete') return b.b.complete-a.b.complete;
+    if(sortBy==='avail'){
+      const av=x=>x.c.gate.avail==='pass'?0:x.c.gate.avail==='unknown'?1:2;
+      if(av(a)!==av(b)) return av(a)-av(b);
+    }
+    return b.b.mid-a.b.mid;
+  });
+  document.getElementById('cnt').textContent=C.length;
+
+  const L=document.getElementById('list'); L.innerHTML='';
+  live.forEach((o,i)=>{
+    const c=o.c,b=o.b;
+    const gu=gateUnknowns(c);
+    const compCls=b.complete>=0.85?'full':'part';
+    const compTxt=Math.round(b.complete*100)+'% profile';
+    const gflag = gu.length?`<span class="gateflag">⚠ ${GLBL[gu[0]].toLowerCase()} unknown${gu.length>1?' +'+(gu.length-1):''}</span>`:'';
+
+    // strength & gap
+    const known=Object.entries(c.s).filter(([k,v])=>v!=null);
+    const top=known.reduce((m,x)=>x[1]>m[1]?x:m,known[0]);
+    const lows=known.filter(([k,v])=>v<60).sort((a,b2)=>a[1]-b2[1]);
+    const miss=Object.keys(c.s).filter(k=>c.s[k]==null);
+    const gapTxt = lows.length?`gap: ${FN[lows[0][0]][0].toLowerCase()} ${lows[0][1]}`
+                  : miss.length?`missing: ${FN[miss[0]][0].toLowerCase()}`:'no major gaps';
+
+    const row=document.createElement('div'); row.className='row';
+    row.innerHTML=`
+      <div class="rhead" onclick="this.parentNode.classList.toggle('open')">
+        <div class="rank">${i+1}</div>
+        <div class="who">
+          <div class="nm">${c.name} <span class="src ${c.cls}">${c.src}</span></div>
+          <div class="meta">
+            <span class="cdot ${compCls}"><i></i>${compTxt}</span>
+            <span style="color:var(--confident);font-weight:700">↑ ${FN[top[0]][0].toLowerCase()} ${top[1]}</span>
+            <span style="color:var(--ink-faint)">·</span><span>${gapTxt}</span>
+            ${gflag}
+          </div>
+        </div>
+        <div class="gaugecol">
+          <div class="gband">${Math.round(b.lo)}–${Math.round(b.hi)}<span class="pc">%</span></div>
+          <div class="mini"><div class="floor" style="width:${b.lo}%"></div><div class="swing" style="left:${b.lo}%;width:${b.hi-b.lo}%"></div></div>
+          <div class="estsm">est ${Math.round(b.mid)}%</div>
+        </div>
+        <div class="contactcol">
+          <a class="cbtn" href="mailto:${c.email}" onclick="event.stopPropagation()" title="${c.email}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="m2 6 10 7L22 6" stroke="currentColor" stroke-width="2"/></svg>Email</a>
+          <a class="cbtn" href="tel:${c.phone.replace(/\s/g,'')}" onclick="event.stopPropagation()" title="${c.phone}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" stroke="currentColor" stroke-width="2"/></svg>Call</a>
+          <span class="caret">▾</span>
+        </div>
+      </div>
+      <div class="detail">
+        <div class="dgrid">
+          <div>
+            <div class="dh">Hard gate</div>
+            <div class="gate">${Object.entries(c.gate).map(([k,v])=>
+              `<span class="chip ${v==='pass'?'pass':v==='fail'?'fail':'unk'}">${v==='pass'?'✓':v==='fail'?'✕':'?'} ${GLBL[k]}</span>`).join('')}</div>
+            <div class="dh">Profile — scored factors</div>
+            ${Object.keys(W).map(k=>{
+              if(c.s[k]==null) return `<div class="frow"><div class="fmiss">${FN[k][0]} — no data (orange) · weight ${W[k]}<span style="font-weight:800">+ add</span></div></div>`;
+              const cls=c.s[k]>=70?'good':c.s[k]>=50?'mid':'low';
+              return `<div class="frow"><div class="fn">${FN[k][0]}<small>w${W[k]} · ${FN[k][1]}</small></div><div class="fbar"><div class="fl ${cls}" style="width:${c.s[k]}%"></div></div><div class="fsc">${c.s[k]}</div></div>`;
+            }).join('')}
+          </div>
+          <div>
+            <div class="dh">Contact</div>
+            <div class="contactfull">
+              <div class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="m2 6 10 7L22 6" stroke="currentColor" stroke-width="2"/></svg><a href="mailto:${c.email}">${c.email}</a></div>
+              <div class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" stroke="currentColor" stroke-width="2"/></svg><a href="tel:${c.phone.replace(/\s/g,'')}">${c.phone}</a></div>
+              <div class="actions">
+                <a class="act" href="mailto:${c.email}?subject=DEM-2041%20Senior%20Backend%20Engineer">Reach out</a>
+                <button class="act ghost">Add to shortlist</button>
+              </div>
+            </div>
+            ${gu.length?`<div style="margin-top:13px;font-size:12px;font-weight:600;color:var(--orange);line-height:1.5">Before presenting, confirm: ${gu.map(k=>GLBL[k]).join(', ')}.</div>`:''}
+          </div>
+        </div>
+      </div>`;
+    L.appendChild(row);
+  });
+
+  const O=document.getElementById('out'); O.innerHTML='';
+  out.forEach(c=>{
+    const failKey=Object.entries(c.gate).find(([k,v])=>v==='fail')[0];
+    const el=document.createElement('div'); el.className='frow-out';
+    el.innerHTML=`<div><span class="nm">${c.name}</span> <span class="src ${c.cls}">${c.src}</span></div>
+      <span class="rsn">✕ ${GLBL[failKey]} fail — over ceiling</span>`;
+    O.appendChild(el);
+  });
+}
+render();
+</script>
+</body>
+</html>
